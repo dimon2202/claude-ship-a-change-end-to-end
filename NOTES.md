@@ -1,0 +1,19 @@
+# Notes: `PUT /users/:id`
+
+## Plan
+Add `updateUser` to `db/store.js`, add the route in `routes/users.js` (404 for an unknown id, then validation, then update), and add tests for cases the provided ones don't cover. Both fields are required because PUT replaces the user; each must be a non-blank string, values are trimmed, and the email gets a simple `x@y.z` check. The plan was approved without edits.
+
+## Model
+Claude Sonnet 5.6. The change is small: one store function and one route, following a pattern already in the code, with the expected behavior spelled out by the provided tests. It needs no large refactor or open-ended design, so I didn't switch to a larger model such as Opus.
+
+## Commits
+1. The store function and route, which make up the feature.
+2. The extra validation tests, so they can be reviewed separately from the behavior.
+3. These notes, written after the review.
+
+## Review
+`/code-review` (medium) found no functional bug in the new handler or store function. Its one required fix was this file, which was still missing. It also noted these, left unchanged as outside this change:
+
+- `POST /users` validates less strictly than PUT, so it can store a user that PUT would reject.
+- Malformed JSON gets Express's HTML error page instead of `{ "error": ... }`.
+- Ids such as `0x1` or `1.0` are accepted, the same as on `GET /users/:id`.
