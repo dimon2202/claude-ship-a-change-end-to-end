@@ -58,3 +58,13 @@ test("PUT /users/:id trims values and ignores an id in the body", async () => {
     email: "alan@example.org",
   });
 });
+
+test("PUT /users/:id with malformed JSON returns a JSON 400", async () => {
+  const res = await request(app)
+    .put("/users/1")
+    .type("json")
+    .send('{"name":');
+
+  assert.strictEqual(res.status, 400);
+  assert.deepStrictEqual(res.body, { error: "Request body is not valid JSON" });
+});
